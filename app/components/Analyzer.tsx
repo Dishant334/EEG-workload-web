@@ -119,13 +119,6 @@ export default function Analyzer({ onLevel }: { onLevel: (l: Level) => void }) {
     usable.length ? usable.reduce((a, p) => a + (p[k] ?? 0), 0) / usable.length : null;
   const active = hover !== null ? preds[hover] : null;
 
-  const apiPill = {
-    checking: ["bg-stone-300", "Checking API…"],
-    online: ["bg-emerald-500", "API online · model ready"],
-    "no-model": ["bg-amber-500", "API online · no model loaded"],
-    offline: ["bg-red-500", "API offline"],
-  }[api];
-
   return (
     <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
       {/* ── left: inputs ── */}
@@ -215,11 +208,6 @@ export default function Analyzer({ onLevel }: { onLevel: (l: Level) => void }) {
               {fmt(baseline.baseline_tar)}, engagement {fmt(baseline.baseline_engagement, 3)}.
             </p>
           )}
-        </div>
-
-        <div className="flex items-center gap-2 text-xs text-stone-600">
-          <span className={`size-2 rounded-full ${apiPill[0]}`} />
-          <span>{apiPill[1]}</span>
         </div>
       </div>
 
