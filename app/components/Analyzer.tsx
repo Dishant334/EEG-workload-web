@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  API_URL,
   calibrateUpload,
   clearCalibration,
   health,
@@ -81,7 +80,7 @@ export default function Analyzer({ onLevel }: { onLevel: (l: Level) => void }) {
       setApi("online");
       onLevel(res.session_summary.dominant_workload);
     } catch (e) {
-      setError(e instanceof TypeError ? `Cannot reach the API at ${API_URL}. Is the backend running?` : (e as Error).message);
+      setError(e instanceof TypeError ? "Cannot reach the API. Is the backend running?" : (e as Error).message);
     } finally {
       setBusy(null);
     }
@@ -221,8 +220,6 @@ export default function Analyzer({ onLevel }: { onLevel: (l: Level) => void }) {
         <div className="flex items-center gap-2 text-xs text-stone-600">
           <span className={`size-2 rounded-full ${apiPill[0]}`} />
           <span>{apiPill[1]}</span>
-          <span className="text-stone-400">·</span>
-          <span className="truncate font-mono">{API_URL}</span>
         </div>
       </div>
 
