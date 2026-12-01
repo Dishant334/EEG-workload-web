@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { authClient } from "../lib/auth-client";
 
 const NAV: [string, string][] = [
   ["Home", "/"],
@@ -8,6 +11,7 @@ const NAV: [string, string][] = [
 ];
 
 export default function SiteHeader({ active }: { active: "Home" | "Dashboard" }) {
+  const { data: session } = authClient.useSession();
   return (
     <header className="fixed left-3 right-[5.5rem] top-4 z-50 mx-auto max-w-6xl md:left-20 md:right-20">
       <nav className="flex items-center justify-between rounded-full border border-stone-200 bg-surface/80 px-5 py-2.5 shadow-sm backdrop-blur-xl">
@@ -28,9 +32,16 @@ export default function SiteHeader({ active }: { active: "Home" | "Dashboard" })
             </Link>
           ))}
         </div>
-        <Link href="/dashboard" className="rounded-full bg-ink px-5 py-2 text-xs font-semibold text-paper transition-transform hover:-translate-y-0.5">
-          Get Started →
-        </Link>
+        <div className="flex items-center gap-2">
+          {!session && (
+            <Link href="/sign-in" className="rounded-full px-4 py-2 text-xs font-semibold text-stone-700 transition hover:bg-brand-50 hover:text-accent-ink">
+              Sign in
+            </Link>
+          )}
+          <Link href={session ? "/dashboard" : "/sign-up"} className="rounded-full bg-ink px-5 py-2 text-xs font-semibold text-paper transition-transform hover:-translate-y-0.5">
+            {session ? "Dashboard →" : "Get Started →"}
+          </Link>
+        </div>
       </nav>
     </header>
   );

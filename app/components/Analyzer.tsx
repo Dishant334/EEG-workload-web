@@ -45,7 +45,7 @@ const LEVEL_STYLE: Record<Level, { label: string; bar: string; chip: string; hei
 
 const fmt = (v: number | null | undefined, d = 2) => (v === null || v === undefined ? "–" : v.toFixed(d));
 
-export default function Analyzer({ onLevel }: { onLevel: (l: Level) => void }) {
+export default function Analyzer({ onLevel, onResult }: { onLevel: (l: Level) => void; onResult?: (r: PredictResponse, fileName: string) => void }) {
   const [api, setApi] = useState<"checking" | "online" | "no-model" | "offline">("checking");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +79,7 @@ export default function Analyzer({ onLevel }: { onLevel: (l: Level) => void }) {
       setHover(null);
       setApi("online");
       onLevel(res.session_summary.dominant_workload);
+      onResult?.(res, name);
     } catch (e) {
       setError(e instanceof TypeError ? "Cannot reach the API. Is the backend running?" : (e as Error).message);
     } finally {
